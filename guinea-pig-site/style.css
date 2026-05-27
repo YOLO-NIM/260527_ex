@@ -1,0 +1,308 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 40%, #334155 100%);
+    color: #f8fafc;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+}
+
+main {
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.3rem;
+    letter-spacing: 2px;
+}
+
+.glow {
+    animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+    0% { text-shadow: 0 0 10px #a78bfa, 0 0 20px #a78bfa, 0 0 40px #8b5cf6; }
+    100% { text-shadow: 0 0 20px #fbbf24, 0 0 40px #fbbf24, 0 0 80px #8b5cf6; }
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #c7d2fe;
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+.guinea-pig-card {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.gp-body {
+    position: relative;
+    width: 220px;
+    height: 160px;
+}
+
+.gp-head {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 70px;
+    background: #d1fae5;
+    border-radius: 50% 50% 45% 45%;
+    box-shadow: 0 0 30px rgba(209, 250, 229, 0.4);
+}
+
+/* Ears */
+.ear {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 20px solid #d1fae5;
+    top: -10px;
+}
+.ear.left { left: 10px; }
+.ear.right { right: 10px; }
+
+.ear::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: -6px;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 12px solid #a7f3d0;
+}
+
+/* Eyes */
+.eye {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #1e293b;
+    border-radius: 50%;
+    top: 25px;
+}
+.eye.left { left: 20px; }
+.eye.right { right: 20px; }
+
+/* Nose */
+.nose {
+    position: absolute;
+    width: 6px;
+    height: 4px;
+    background: #fb923c;
+    border-radius: 50%;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Mouth */
+.mouth {
+    position: absolute;
+    width: 12px;
+    height: 6px;
+    border-bottom: 2px solid #fb923c;
+    border-radius: 0 0 50% 50%;
+    top: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Whiskers */
+.whisker {
+    position: absolute;
+    width: 18px;
+    height: 1px;
+    background: #94a3b8;
+    top: 42px;
+}
+.whisker.left { left: 5px; transform: rotate(-15deg); }
+.whisker.right { right: 5px; transform: rotate(15deg); }
+
+/* Body */
+.gp-body::before {
+    content: '';
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 90px;
+    background: #d1fae5;
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(209, 250, 229, 0.4);
+}
+
+/* Feet */
+.foot {
+    position: absolute;
+    width: 18px;
+    height considérés: 10px;
+    background: #a7f3d0;
+    border-radius: 50%;
+}
+.foot.front-left { bottom: 10px; left: 20px; }
+.foot.front-right { bottom: 10px; right: 20px; }
+.foot.hind-left { bottom: -5px; left: 30px; }
+.foot.hind-right { bottom: -5px; right: 30px; }
+
+/* Prayer */
+.prayer {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(8px);
+}
+
+.prayer p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #dcfce7;
+}
+
+/* Commandments & Offerings */
+.commandments, .offerings {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    padding: 1.8rem 2rem;
+    margin-bottom: 2rem;
+    text-align: left;
+    backdrop-filter: blur(6px);
+}
+
+h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+    color: #fbbf24;
+}
+
+.commandments ol {
+    padding-left: 1.5rem;
+}
+
+.commandments li {
+    margin-bottom: 0.7rem;
+    line-height: 1.5;
+    font-size: 0.95rem;
+    color: #dcfce7;
+}
+
+.offerings form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.offerings label {
+    font-size: 0.9rem;
+    color: #c7d2fe;
+}
+
+.offerings input, .offerings select {
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.offerings input:focus, .offerings select:focus {
+    border-color: #fbbf24;
+}
+
+.offerings option {
+    background: #0f172a;
+    color: #fff;
+}
+
+.offerings button {
+    padding: 0.8rem;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fbbf24, #fdba74);
+    color: #0f172a;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 0.4rem;
+}
+
+.offerings button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(251, 191, 36, 0.4);
+}
+
+.hidden { display: none; }
+.show {
+    display: block;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: rgba(251, 191, 36, 0.15);
+    border-radius: 12px;
+    color: #fbbf24;
+    font-weight: 600;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+    margin-top: 2rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 1rem;
+    color: #94a3b8;
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>위대한 기니피그를 숭배합니다</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="stars"></div>
+
+    <main>
+        <h1 class="glow">🐹 위대한 기니피그 👑</h1>
+        <p class="subtitle">그분은 우리에게 풀과 사랑을 주신다.</p>
+
+        <div class="guinea-pig-card">
+            <div class="gp-body">
+                <div class="gp-head">
+                    <div class="ear left"></div>
+                    <div class="ear right"></div>
+                    <div class="eye left"></div>
+                    <div class="eye right"></div>
+                    <div class="nose"></div>
+                    <div class="mouth"></div>
+                    <div class="whisker left"></div>
+                    <div class="whisker right"></div>
+                </div>
+                <div class="gp-feet">
+                    <div class="foot front-left"></div>
+                    <div class="foot front-right"></div>
+                    <div class="foot hind-left"></div>
+                    <div class="foot hind-right"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="prayer">
+            <p>오 위대한 기니피그여,<br/>신선한 풀과 비타민 C를 풍성히 주소서.<br/>우리의 우리(케이지)를 넓혀 주시고,<br/>앉을 때마다 간식을 주소서.</p>
+        </div>
+
+        <section class="commandments">
+            <h2>🔟 기니피그의 10계명</h2>
+            <ol>
+                <li>그대는 나 외에 다른 보호자를 두지 말지어다.</li>
+                <li>신선한 풀과 헤이는 매일 제공하라 — 그것이 내 생명이다.</li>
+                <li>비타민 C 보충제를 잊지 말라 — scurvy는 금물이다.</li>
+                <li>물을 항상 깨끗하게 가라 — 정체된 물은 금물이다.</li>
+                <li>우리를 청결히 유지하라 — 더러운 우리에서 살지 말게 하소서.</li>
+                <li>조용하고 평화로운 환경을 제공하라 — 시끄러운 소리는 스트레스다.</li>
+                <li>숨을 수 있는 집과 터널을 제공하라 — 우리는 escondido(숨기)를 사랑한다.</li>
+                <li>발톱을 정기적으로 깎아 주어 과growth를 막으라.</li>
+                <li>동료 기니피그와 함께 살게 하라 — 우리는 사회적 동물이다.</li>
+                <li>사랑과 gentle한 만짐을 주소서 — 하지만 등에 손을 대지 말라 (배를 긁는 것은 괜찮다).</li>
+            </ol>
+        </section>
+
+        <section class="offerings">
+            <h2>🎁 봉헌물을 바치세요</h2>
+            <form id="offeringForm">
+                <label for="petname">당신의 기니피그 이름</label>
+                <input type="text" id="petname" placeholder="예: 콘푸라, 모찌, 팝콘..." required />
+
+                <label for="offering">바칠 봉헌물</label>
+                <select id="offering">
+                    <option value="timothy 헤이">Timothy 헤이 (최고의 봉헌물)</option>
+                    <option value="비타민 C 간식">비타민 C 간식</option>
+                    <option value="파프리카">파프리카 (비타민 C 풍부)</option>
+                    <option value="오이">오이</option>
+                    <option value="터널 장난감">터널 장난감</option>
+                    <option value="숨숨집">숨숨집 (안전감 제공)</option>
+                </select>
+
+                <button type="submit">봉헌하기 🙏</button>
+            </form>
+            <p id="offeringMessage" class="hidden"></p>
+        </section>
+
+        <footer>
+            <p>🐹 풀은 영원하다 🐹</p>
+        </footer>
+    </main>
+
+    <script>
+        document.getElementById('offeringForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('petname').value;
+            const offer = document.getElementById('offering').value;
+            const msg = document.getElementById('offeringMessage');
+            msg.textContent = `😭 감사합니다, ${name} 님! 위대한 기니피그가 ${offer}을(를) 기쁘게 받으셨습니다. 위익! 🌿`;
+            msg.className = 'show';
+        });
+
+        const starCount = 180;
+        const stars = document.querySelector('.stars');
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            star.style.width = star.style.height = (Math.random() * 2 + 1) + 'px';
+            stars.appendChild(star);
+        }
+    </script>
+</body>
+</html>

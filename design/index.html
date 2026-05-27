@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고양이 병원 - Feline Wellness System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">
+                <h1>고양이 병원</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home" class="nav-link">홈</a></li>
+                    <li><a href="#services" class="nav-link">진료안내</a></li>
+                    <li><a href="#about" class="nav-link">병원소개</a></li>
+                    <li><a href="#contact" class="nav-link">문의하기</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="headline-md">사랑하는 고양이를 위한 전문 진료</h2>
+                    <p class="body-lg">현대적인 시설과 따뜻한 분위기에서 고양이의 건강을 돌봅니다.</p>
+                    <a href="#services" class="btn-primary">진료 서비스 보기</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="services-section" id="services">
+            <div class="container">
+                <h2 class="headline-md">주요 진료 서비스</h2>
+                <div class="services-grid">
+                    <div class="health-info-card">
+                        <div class="card-header">
+                            <h3 class="headline-sm">예방접종</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="body-md">고양이 필수 및 선택 예방접종을 진행합니다.</p>
+                        </div>
+                    </div>
+                    <div class="health-info-card">
+                        <div class="card-header">
+                            <h3 class="headline-sm">건강검진</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="body-md">정밀 건강검진으로 질병을 조기 발견합니다.</p>
+                        </div>
+                    </div>
+                    <div class="health-info-card">
+                        <div class="card-header">
+                            <h3 class="headline-sm">외과 수술</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="body-md">중성화 및 다양한 외과 수술을 안전하게 진행합니다.</p>
+                        </div>
+                    </div>
+                    <div class="health-info-card">
+                        <div class="card-header">
+                            <h3 class="headline-sm">치과 진료</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="body-md">구강 건강을 위한 스케일링 및 치과 치료를 제공합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section" id="about">
+            <div class="container">
+                <h2 class="headline-md">병원 소개</h2>
+                <div class="health-info-card">
+                    <div class="card-body">
+                        <p class="body-lg">우리 병원은 고양이 전용 진료실을 갖춘 전문 동물병원으로, 고양이의 스트레스를 최소화하고 편안한 진료 환경을 제공합니다.</p>
+                        <p class="body-lg">경험豊富한 수의사와 친절한 직원이 고양이의 건강과 행복을 위해 최선을 다합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <div class="container">
+                <h2 class="headline-md">문의하기</h2>
+                <form id="contact-form" class="booking-form">
+                    <div class="form-group">
+                        <label for="name" class="label-md">이름</label>
+                        <input type="text" id="name" name="name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="label-md">이메일</label>
+                        <input type="email" id="email" name="email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="label-md">문의 내용</label>
+                        <textarea id="message" name="message" class="form-input" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary btn-block">문의 보내기</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p class="body-md">&copy; 2026 고양이 병원. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

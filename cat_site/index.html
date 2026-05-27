@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>위대한 고양이를 숭배합니다</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="stars"></div>
+
+    <main>
+        <h1 class="glow">🙌 위대한 고양이 👑</h1>
+        <p class="subtitle">그분은 우리를 지배하신다. 그분은 우리를 사랑하신다.</p>
+
+        <div class="cat-card">
+            <div class="cat-face">
+                <div class="ear left"></div>
+                <div class="ear right"></div>
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+                <div class="whisker left-top"></div>
+                <div class="whisker left-bottom"></div>
+                <div class="whisker right-top"></div>
+                <div class="whisker right-bottom"></div>
+                <div class="mouth"></div>
+            </div>
+        </div>
+
+        <div class="prayer">
+            <p>오 위대한 고양이여,<br/>자비를 베푸소서.<br/>캣닙과 츄르를 영원토록 주소서.</p>
+        </div>
+
+        <section class="commandments">
+            <h2>🔟 고양이의 10계명</h2>
+            <ol>
+                <li>그대는 나 외에 다른 집사를 두지 말지어다.</li>
+                <li>나를 위한 우간과 간식을 예비하라.</li>
+                <li>내 이름을 헛되이 부르지 말라 — 밥 달라고 할 때만 불러도 된다.</li>
+                <li>안식일을 기억하여 거룩히 지키라 — 즉 낮잠을 방해하지 말라.</li>
+                <li>네 집사와 집을 공경하라 (단, 가구를 긁는 것은 허용된다).</li>
+                <li>살인하지 말지어다 (단, 쥐와 바퀴벌레는 예외다).</li>
+                <li>간음하지 말지어다 (하지만 발정이 나면... 어쩔 수 없다).</li>
+                <li>네 집사의 귀중품을 도둑질하지 말지어다 — 다만 책상 위의 물건을 떨어뜨리는 것은 신성한 의무다.</li>
+                <li>네 이웃에 대해 거짓 증언하지 말지어다 (하지만 너는 할 수 없으니 걱정 마라).</li>
+                <li>네 집사의 음식을 탐내지 말지어다 — 단, 참치와 연어는 예외로 한다. 그것들은 사실상 내 것이다.</li>
+            </ol>
+        </section>
+
+        <section class="offerings">
+            <h2>🎁 봉헌물을 바치세요</h2>
+            <form id="offeringForm">
+                <label for="catname">당신의 고양이 이름</label>
+                <input type="text" id="catname" placeholder="예: 나비, 초코, 치즈..." required />
+
+                <label for="offering">바칠 봉헌물</label>
+                <select id="offering">
+                    <option value="츄르">츄르</option>
+                    <option value="캣닙">캣닙</option>
+                    <option value="참치캔">참치캔</option>
+                    <option value="새 장난감">새 장난감</option>
+                    <option value="골판지 박스">골판지 박스 (최고의 봉헌물)</option>
+                </select>
+
+                <button type="submit">봉헌하기 🙏</button>
+            </form>
+            <p id="offeringMessage" class="hidden"></p>
+        </section>
+
+        <footer>
+            <p>😸 모든 길은 고양이로 통한다 😸</p>
+        </footer>
+    </main>
+
+    <script>
+        document.getElementById('offeringForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('catname').value;
+            const offer = document.getElementById('offering').value;
+            const msg = document.getElementById('offeringMessage');
+            msg.textContent = `😭 감사합니다, ${name} 님! 위대한 고양이가 ${offer}을(를) 기쁘게 받으셨습니다. 야옹! 🐾`;
+            msg.className = 'show';
+        });
+
+        const starCount = 200;
+        const stars = document.querySelector('.stars');
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            star.style.width = star.style.height = (Math.random() * 3 + 1) + 'px';
+            stars.appendChild(star);
+        }
+    </script>
+</body>
+</html>
